@@ -2,9 +2,11 @@ const config = require("dotenv").config();
 const PORT = process.env.PORT || 3000;
 const MONGODB_URL = process.env.MONGODB_URL;
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+const JWT_SECRET = process.env.JWT_SECRET;
 
 module.exports = {
     PORT,
     MONGODB_URL,
-    GITHUB_TOKEN
+    GITHUB_TOKEN,
+    JWT_SECRET
 };

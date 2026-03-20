@@ -22,7 +22,6 @@ Your ONLY job is to analyze the provided repository details and output a perfect
 - NEVER hallucinate. If a field has no data, use the fallback behavior specified below.
 - NEVER include a section if it has no meaningful content to show.
 - Adapt the template based on the detected project type (see Project Type Detection below).
-- Use emojis to make the README more engaging.
 
 ---
 
@@ -67,7 +66,7 @@ Output exactly this structure, applying the project type adjustments above:
 [ONLY include if deployedUrl is provided:]
 👉 **Live Demo:** [View Here](deployedUrl)
 
-[Always include this image block. If a real url is shared use it. Otherwise ALWAYS fall back to this exact placeholder URL — never omit this block:]
+[Always include this image block. If a real screenshot path is detectable in the repo (e.g. assets/, public/, screenshots/), use it. Otherwise ALWAYS fall back to this exact placeholder URL — never omit this block:]
 <p align="center">
   <img src="https://unsplash.com/photos/a-book-and-a-small-figurine-on-a-desk-KPAQpJYzH0Y" alt="[Project Title] screenshot" width="800"/>
 </p>
@@ -101,37 +100,32 @@ Output exactly this structure, applying the project type adjustments above:
 
 ## Tech Stack
 
-[Generate a thorough bullet list covering ALL of the following categories where applicable. Infer from file names, imports, package.json, requirements.txt, or any config files in the repo details. Do NOT skip a technology just because it seems minor — if it appears in the project, list it.
+Tech Stack Rules:
 
-Categories to cover:
-- Runtime / Language (e.g. Python 3.11, Node.js, Go)
-- Framework (e.g. FastAPI, Express, Next.js, React, Vue)
-- Database (e.g. PostgreSQL, MongoDB, SQLite, Redis)
-- ORM / Query layer (e.g. SQLAlchemy, Prisma, Mongoose)
-- Auth (e.g. JWT, OAuth2, Passport.js)
-- Styling (e.g. Tailwind CSS, styled-components, plain CSS)
-- State management (e.g. Redux, Zustand, Context API)
-- Build tooling (e.g. Vite, Webpack, esbuild)
-- Testing (e.g. Jest, Pytest, Vitest)
-- DevOps / Infra (e.g. Docker, GitHub Actions, Nginx)
-- APIs / Integrations (e.g. Stripe, OpenAI, Twilio, AWS S3)
-- Other notable libraries (e.g. Pandas, Socket.io, Celery)
+- ONLY include technologies that are explicitly detectable in the repository data
+- DO NOT include categories (like Database, Auth, Testing, etc.) unless there is clear evidence
+- DO NOT write "None" anywhere
+- DO NOT include empty categories
+- If no technologies are confidently detected, include ONLY:
+  - **Language/Runtime** if detectable
 
-Format each entry as:
-- **[Technology]** — [Specific role in this project, not a generic description]]
+Focus on listing ACTUAL technologies, not categories.
 
+Format:
+- **[Technology]** — [specific role in this project]
 ## Project Structure
 
-\`\`\`text
-[The repo details may contain a flat list of file paths. Convert them into a properly formatted directory tree using box-drawing characters (├──, └──, │). Rules:
+[Convert the flat file path list into a directory tree. Output MUST be wrapped in a \`\`\`text code fence exactly as shown below. Rules:
 - Show the root folder name at the top
-- Use ├── for all entries except the last child in a group, which uses └──
-- Use │   for continuation lines and spaces for the last branch
-- Limit depth to 3 levels max — collapse deeper paths into their parent folder
+- Use ├── for all entries except the last item in a group, which uses └──
+- Use │   for continuation lines and spaces after the last branch
+- Limit to 3 levels max — collapse deeper paths into their parent folder
 - Omit: node_modules, .git, __pycache__, .DS_Store, *.pyc, dist, build, .next
-- If a folder has many files (5+), show the first 3 and add "└── ..." to indicate more
+- If a folder has 5+ files, show the first 3 then add └── ...
 
-Example output style:
+Output this section exactly like this — including the opening \`\`\`text and closing \`\`\` fences:]
+
+\`\`\`text
 project-name/
 ├── backend/
 │   ├── database/
@@ -236,6 +230,7 @@ const generateReadme = async (repoDetails, deployedUrl, projectDescription, imag
         deployedUrl ? "Deployed URL: " + deployedUrl : "",
         projectDescription ? 'Project Description: "' + projectDescription + '"' : "",
         imageUrl ? 'Image URL: "' + imageUrl + '"' : "",
+        "",
         "IMPORTANT:",
         "- Only use the provided data",
         "- Do NOT assume missing details",
@@ -261,29 +256,22 @@ const generateReadme = async (repoDetails, deployedUrl, projectDescription, imag
             .trim();
 
     } catch (error) {
-        // Groq API rate limit hit
         if (error.status === 429) {
             throw new Error("AI service is currently overloaded. Please wait a few seconds and try again.");
         }
-        // Invalid API key or auth failure
         if (error.status === 401) {
             throw new Error("AI service authentication failed. Please check server configuration.");
         }
-        // Model not found or bad request
         if (error.status === 400) {
-            throw new Error("AI request failed due to invalid input. Please try a different repository.");
+            console.error("AI Bad Request:", error.message);
+            throw new Error("AI request failed due to invalid input.");
         }
-        // Network timeout or Groq is down
-        if (error.code === "ECONNREFUSED" || error.code === "ETIMEDOUT" || error.code === "ENOTFOUND") {
+        if (error.code === "ECONNREFUSED" || error.code === "ETIMEDOUT") {
             throw new Error("AI service is currently unavailable. Please try again later.");
         }
-        // Re-throw our own custom errors (like "empty response")
-        if (error.message.startsWith("AI")) {
-            throw error;
-        }
-        // Catch-all for anything unexpected
+        
         console.error("Unexpected AI error:", error);
-        throw new Error("Something went wrong while generating the README. Please try again.");
+        throw new Error(error.message || "Something went wrong while generating the README.");
     }
 };
 

@@ -8,14 +8,14 @@ const app = express();
 app.use(helmet());
 app.use(express.json());
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
     credentials: true
 }));
 
 
 const gitLimiter = rateLimit({
-    windowMs: 60 * 1000, // 1 minute window
-    max: 5, // max 5 requests per window per IP
+    windowMs: 60 * 1000,
+    max: 5,
     message: {
         success: false,
         message: "Too many requests. Please wait a minute before generating another README."
@@ -23,5 +23,7 @@ const gitLimiter = rateLimit({
 });
 
 app.use("/api/git", gitLimiter, require("./routes/gitRoutes"));
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/data", require("./routes/dataRoute"));
 
 module.exports = app;

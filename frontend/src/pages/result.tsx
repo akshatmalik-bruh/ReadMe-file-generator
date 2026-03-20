@@ -1,37 +1,29 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { CopyIcon, DownloadIcon, ArrowLeftIcon, CheckIcon } from "lucide-react";
+import { CopyIcon, ArrowLeftIcon } from "lucide-react";
 import MDEditor from "@uiw/react-md-editor";
+import { toast } from "react-toastify";
 
 export default function ResultPage() {
-    const location = useLocation();
+    const { state } = useLocation();
     const navigate = useNavigate();
-    const [readme, setReadme] = useState<string>("");
-    const [copied, setCopied] = useState(false);
+    const [readme, setReadme] = useState<string>(state?.readme || "");
 
     useEffect(() => {
-        const state = location.state as { readme?: string } | null;
         if (!state?.readme) {
-            navigate("/generate");
-            return;
+            toast.warn("No README to display. Generate one first.");
+            navigate("/generate", { replace: true });
         }
-        setReadme(state.readme);
-    }, [location, navigate]);
+    }, [state, navigate]);
 
     const handleCopy = async () => {
-        await navigator.clipboard.writeText(readme);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
-
-    const handleDownload = () => {
-        const blob = new Blob([readme], { type: "text/markdown" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "README.md";
-        a.click();
-        URL.revokeObjectURL(url);
+        try {
+            await navigator.clipboard.writeText(readme);
+            toast.success("README copied to clipboard!");
+        } catch (err) {
+            console.error("Failed to copy README:", err);
+            toast.error("Failed to copy README.");
+        }
     };
 
     return (
@@ -40,59 +32,51 @@ export default function ResultPage() {
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-3">
                     <button
-                        onClick={() => navigate("/generate")}
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition text-sm"
+                        onClick={() => navigate(-1)}
+                        className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-800 hover:bg-gray-900 transition text-sm text-gray-300"
                     >
                         <ArrowLeftIcon className="size-4" />
                         Back
                     </button>
-                    <h1 className="text-xl font-bold dark:text-white">Your Generated README</h1>
+                    <h1 className="text-xl font-bold text-white">Your Generated README</h1>
                 </div>
 
                 <div className="flex items-center gap-2">
                     <button
                         onClick={handleCopy}
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition text-sm"
+                        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition text-sm font-semibold shadow-lg shadow-indigo-500/20 active:scale-95"
                     >
-                        {copied ? (
-                            <>
-                                <CheckIcon className="size-4 text-green-500" />
-                                Copied!
-                            </>
-                        ) : (
-                            <>
-                                <CopyIcon className="size-4" />
-                                Copy
-                            </>
-                        )}
-                    </button>
-                    <button
-                        onClick={handleDownload}
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-b from-gray-700 to-gray-900 text-white hover:from-gray-800 hover:to-black transition text-sm"
-                    >
-                        <DownloadIcon className="size-4" />
-                        Download .md
+                        <CopyIcon className="size-4" />
+                        Copy README
                     </button>
                 </div>
             </div>
 
             {/* Markdown Editor */}
-            <div data-color-mode="light" className="dark:hidden">
-                <MDEditor
-                    value={readme}
-                    onChange={(val) => setReadme(val || "")}
-                    height={600}
-                    preview="live"
-                />
+            <div className="rounded-xl overflow-hidden border border-gray-800 shadow-2xl bg-gray-900">
+                <div data-color-mode="dark">
+                    <MDEditor
+                        value={readme}
+                        onChange={(val) => setReadme(val || "")}
+                        height={650}
+                        preview="live"
+                    />
+                </div>
             </div>
-            <div data-color-mode="dark" className="hidden dark:block">
-                <MDEditor
-                    value={readme}
-                    onChange={(val) => setReadme(val || "")}
-                    height={600}
-                    preview="live"
-                />
-            </div>
+            
+            <style>{`
+                .wmde-markdown-var {
+                    --color-canvas-default: transparent !important;
+                }
+                .w-md-editor {
+                    background-color: transparent !important;
+                    border: none !important;
+                }
+                .w-md-editor-toolbar {
+                    background-color: #111827 !important;
+                    border-bottom: 1px solid #1f2937 !important;
+                }
+            `}</style>
         </section>
     );
 }

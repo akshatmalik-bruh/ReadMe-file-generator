@@ -7,23 +7,18 @@
 
 @layer base {
     body {
-        @apply bg-white text-gray-800 text-sm antialiased transition-colors duration-300;
-    }
-
-    body.dark {
-        @apply bg-gray-950 text-gray-100;
+        @apply bg-gray-950 text-gray-100 text-sm antialiased;
     }
 
     button {
         @apply cursor-pointer;
     }
-}
 
-/* Dark mode overrides */
-body.dark nav {
-    @apply bg-gray-950/60 border-gray-800;
-}
+    nav {
+        @apply bg-gray-950/60 border-gray-800;
+    }
 
-body.dark footer {
-    @apply bg-gray-950 text-gray-400;
+    footer {
+        @apply bg-gray-950 text-gray-400;
+    }
 }
