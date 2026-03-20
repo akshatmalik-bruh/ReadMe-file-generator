@@ -50,31 +50,39 @@ ReadMe-file-generator is a tool designed to analyze a GitHub repository and gene
 ## Project Structure
 ```text
 ReadMe-file-generator/
-├── backend
-│   ├── aiservice
-│   │   └── ai.js
+├── backend/
+│   ├── aiservice/
 │   ├── app.js
-│   ├── config
-│   │   └── config.js
-│   ├── controllers
-│   │   └── git.controller.js
-│   ├── db
-│   │   └── connection.js
-│   ├── gitdata
-│   │   ├── setup.js
-│   │   └── utils
-│   │       ├── octokitInstance.js
-│   │       ├── parseUrl.js
-│   │       ├── repoDependencies.js
-│   │       ├── repoInfo.js
-│   │       └── repoStructure.js
+│   ├── config/
+│   ├── controllers/
+│   ├── db/
+│   ├── gitdata/
+│   ├── middlewares/
 │   ├── package.json
-│   ├── routes
-│   │   └── gitRoutes.js
+│   ├── redis/
+│   ├── routes/
 │   ├── server.js
-│   └── services
-│       └── git.services.js
-└── .gitignore
+│   └── services/
+├── frontend/
+│   ├── .env
+│   ├── .gitignore
+│   ├── README.md
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package.json
+│   ├── public/
+│   ├── src/
+│   │   ├── App.tsx
+│   │   ├── components/
+│   │   ├── config/
+│   │   ├── context/
+│   │   ├── index.css
+│   │   ├── main.tsx
+│   │   ├── pages/
+│   │   └── sections/
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   └── tsconfig.node.json
 ```
 
 ## Environment Variables
