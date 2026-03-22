@@ -2,13 +2,14 @@ const helmet = require("helmet");
 const express = require("express");
 const cors = require("cors");
 const rateLimit = require("express-rate-limit");
+const { FRONTEND_URL } = require("./config/config");
 
 const app = express();
 
 app.use(helmet());
 app.use(express.json());
 app.use(cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: FRONTEND_URL || "https://read-me-file-generator.vercel.app",
     credentials: true
 }));
 
