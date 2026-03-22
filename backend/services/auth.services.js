@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
-const { User } = require("../db/Schema");
+const { User } = require("../db/schema");
 const { JWT_SECRET } = require("../config/config");
 
 const loginService = async (email, password) => {

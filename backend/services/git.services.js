@@ -1,6 +1,6 @@
 const { getRepoDetails } = require("../gitdata/setup");
 const { generateReadme } = require("../aiservice/ai");
-const { Readme } = require("../db/Schema");
+const { Readme } = require("../db/schema");
 const { setData, getData } = require("../redis/redis.services");
 
 const details = async (githubUrl, deployedUrl, projectDescription, userId) => {

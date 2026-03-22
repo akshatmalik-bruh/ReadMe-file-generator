@@ -1,4 +1,4 @@
-const { Readme } = require("../db/Schema");
+const { Readme } = require("../db/schema");
 
 async function getAllReadmes(userId){
     try {
