@@ -7,7 +7,6 @@ import 'react-toastify/dist/ReactToastify.css';
 import axios from "axios";
 import { useAuth } from "./context/AuthContext";
 
-// Lazy loading pages
 const Home = lazy(() => import("./pages/home"));
 const GeneratePage = lazy(() => import("./pages/generate"));
 const ResultPage = lazy(() => import("./pages/result"));
@@ -16,14 +15,12 @@ const Login = lazy(() => import("./pages/login"));
 const Signup = lazy(() => import("./pages/signup"));
 const NotFound = lazy(() => import("./pages/not-found"));
 
-// Protected Route Component
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     const { isLoggedIn } = useAuth();
     if (!isLoggedIn) return <Navigate to="/login" replace />;
     return <>{children}</>;
 };
 
-// Redirect to home if already logged in
 const PublicRoute = ({ children }: { children: React.ReactNode }) => {
     const { isLoggedIn } = useAuth();
     if (isLoggedIn) return <Navigate to="/" replace />;
@@ -34,7 +31,6 @@ export default function App() {
     const { logout } = useAuth();
 
     useEffect(() => {
-        // Global axios interceptor: auto-logout on 401/403
         const interceptor = axios.interceptors.response.use(
             (response) => response,
             (error) => {

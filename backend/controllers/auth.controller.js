@@ -24,7 +24,6 @@ const loginController = async (req, res) => {
     } catch (error) {
         console.error("loginController error:", error.message);
 
-        // Known user-facing errors from the service
         if (error.message === "User not found" || error.message === "Invalid password") {
             return res.status(401).json({
                 success: false,

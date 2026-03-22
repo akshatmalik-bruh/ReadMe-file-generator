@@ -10,12 +10,10 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
-// Decode a JWT and return its payload (no verification — just parsing)
 const decodeToken = (token: string): { exp?: number } | null => {
     try {
         const payload = token.split(".")[1];
         if (!payload) return null;
-        // Convert base64url to base64
         const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
         return JSON.parse(atob(base64));
     } catch (e) {
@@ -24,7 +22,6 @@ const decodeToken = (token: string): { exp?: number } | null => {
     }
 };
 
-// Returns ms until the token expires, or null if it's already expired / invalid
 const getMsUntilExpiry = (token: string): number | null => {
     const decoded = decodeToken(token);
     if (!decoded?.exp) return null;
@@ -35,7 +32,6 @@ const getMsUntilExpiry = (token: string): number | null => {
 const getValidStoredToken = (): string | null => {
     const t = localStorage.getItem("token");
     if (!t || t === "null" || t === "undefined") return null;
-    // Reject already-expired tokens on initial load
     if (getMsUntilExpiry(t) === null) {
         localStorage.removeItem("token");
         return null;
@@ -60,10 +56,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         localStorage.removeItem("token");
         setToken(null);
         
-        // Only show expiry message if the user WAS logged in and it's an expiry event
         if (reason === "expired" && wasLoggedIn) {
             toast.warn("Your session has expired. Please sign in again.", {
-                toastId: "session-expired", // prevent duplicate toasts
+                toastId: "session-expired",
             });
         }
     }, []);
@@ -75,7 +70,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             logout("expired");
             return;
         }
-        // Auto-logout when the token expires
         expiryTimerRef.current = setTimeout(() => {
             logout("expired");
         }, msLeft);
@@ -87,7 +81,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         scheduleExpiryLogout(newToken);
     };
 
-    // On mount: if a valid token exists, schedule its expiry check
     useEffect(() => {
         if (token) {
             scheduleExpiryLogout(token);
@@ -104,7 +97,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
     const ctx = useContext(AuthContext);
     if (!ctx) throw new Error("useAuth must be used inside AuthProvider");

@@ -67,10 +67,7 @@ export default function Login() {
                         />
                     </div>
 
-                    <div className="w-full flex items-center justify-between mt-8 px-2">
 
-                        <a className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors" href="#">Forgot password?</a>
-                    </div>
 
                     <button
                         type="submit"

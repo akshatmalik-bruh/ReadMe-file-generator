@@ -5,7 +5,6 @@ const setData = async (githubUrl , readme) => {
         if(!githubUrl || !readme){
             return;
         }
-        // Set with an expiration of 24 hours (86400 seconds)
         await redis.set(githubUrl, readme, { ex: 86400 });
     } catch (error) {
         console.error("Redis setData error:", error);

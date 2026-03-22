@@ -35,10 +35,6 @@ const readmeSchema = new mongoose.Schema({
     type : String,
     required : true
   },
-  imageUrl : {
-    type : String,
-   
-  },
   readme : {
     type : String,
     required : true

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Loader2Icon, SparklesIcon, GithubIcon, GlobeIcon, ImageIcon, FileTextIcon, TrendingUpIcon } from "lucide-react";
+import { Loader2Icon, SparklesIcon, GithubIcon, GlobeIcon, FileTextIcon, TrendingUpIcon } from "lucide-react";
 import axios from "axios";
 import API_URL from "../config/api";
 import { toast } from "react-toastify";
@@ -13,7 +13,6 @@ export default function GeneratePage() {
     const [formData, setFormData] = useState({
         githubUrl: "",
         deployedUrl: "",
-        imageUrl: "",
         projectDescription: "",
     });
 
@@ -37,7 +36,6 @@ export default function GeneratePage() {
             const res = await axios.post(`${API_URL}/api/git/giturl`, {
                 githubUrl: formData.githubUrl,
                 deployedUrl: formData.deployedUrl || undefined,
-                imageUrl: formData.imageUrl || undefined,
                 projectDescription: formData.projectDescription,
             }, {
                 headers: {
@@ -52,7 +50,6 @@ export default function GeneratePage() {
         } catch (err: any) {
             const message = err?.response?.data?.message || "Something went wrong. Please try again.";
             toast.error(message);
-        } finally {
             setLoading(false);
         }
     };
@@ -103,12 +100,11 @@ export default function GeneratePage() {
             </h1>
 
             <p className="text-center text-gray-400 max-w-lg mb-12">
-                Paste your GitHub link and optionally add a screenshot, live demo, or custom description. AI handles the rest.
+                Paste your GitHub link and optionally add a live demo, or custom description. AI handles the rest.
             </p>
 
             <form onSubmit={handleSubmit} className="w-full max-w-2xl bg-gray-950 border border-gray-800 rounded-3xl p-6 md:p-8 shadow-2xl space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {/* GitHub URL */}
                     <div className="col-span-1 md:col-span-2">
                         <label className="flex items-center gap-2 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                             <GithubIcon className="size-3.5" />
@@ -125,8 +121,7 @@ export default function GeneratePage() {
                         />
                     </div>
 
-                    {/* Deployed URL */}
-                    <div>
+                    <div className="col-span-1 md:col-span-2">
                         <label className="flex items-center gap-2 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                             <GlobeIcon className="size-3.5" />
                             Live Demo URL
@@ -141,24 +136,8 @@ export default function GeneratePage() {
                         />
                     </div>
 
-                    {/* Image URL */}
-                    <div>
-                        <label className="flex items-center gap-2 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
-                            <ImageIcon className="size-3.5" />
-                            Screenshot URL
-                        </label>
-                        <input
-                            type="url"
-                            name="imageUrl"
-                            value={formData.imageUrl}
-                            onChange={handleChange}
-                            placeholder="https://example.com/image.png"
-                            className="w-full px-4 py-3 rounded-xl border border-gray-800 bg-gray-900/40 text-gray-100 outline-none focus:ring-2 focus:ring-purple-500/50 transition-all placeholder:text-gray-600"
-                        />
-                    </div>
                 </div>
 
-                {/* Description — now required */}
                 <div>
                     <label className="flex items-center gap-2 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                         <FileTextIcon className="size-3.5" />
@@ -170,12 +149,11 @@ export default function GeneratePage() {
                         onChange={handleChange}
                         rows={3}
                         required
-                        placeholder="Explain your project in a few words..."
+                        placeholder="Explain your project in a minimum 10 characters."
                         className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/40 text-gray-800 dark:text-gray-100 outline-none focus:ring-2 focus:ring-purple-500/50 dark:focus:border-purple-500/50 transition-all resize-none placeholder:text-gray-400 dark:placeholder:text-gray-600"
                     />
                 </div>
 
-                {/* Submit */}
                 <button
                     type="submit"
                     disabled={!formData.githubUrl.trim() || !formData.projectDescription.trim()}

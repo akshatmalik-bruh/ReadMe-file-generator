@@ -1,8 +1,5 @@
 const octokit = require("./octokitInstance");
 
-/**
- * Validates the repository and returns its name, description, and default branch.
- */
 const getRepoBasicInfo = async (owner, repo) => {
     try {
         const repoData = await octokit.rest.repos.get({

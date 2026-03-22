@@ -1,10 +1,10 @@
 const groq = require("groq-sdk");
-
+const { GROQ_API_KEY } = require("../config/config");
 const groqClient = new groq({
-    apiKey: process.env.GROQ_API_KEY,
+    apiKey: GROQ_API_KEY,
 });
 
-if (!process.env.GROQ_API_KEY) {
+if (!GROQ_API_KEY) {
     throw new Error("GROQ_API_KEY is not set");
 }
 
@@ -66,10 +66,6 @@ Output exactly this structure, applying the project type adjustments above:
 [ONLY include if deployedUrl is provided:]
 👉 **Live Demo:** [View Here](deployedUrl)
 
-[Always include this image block. If a real screenshot path is detectable in the repo (e.g. assets/, public/, screenshots/), use it. Otherwise ALWAYS fall back to this exact placeholder URL — never omit this block:]
-<p align="center">
-  <img src="https://unsplash.com/photos/a-book-and-a-small-figurine-on-a-desk-KPAQpJYzH0Y" alt="[Project Title] screenshot" width="800"/>
-</p>
 
 ## Table of Contents
 
@@ -222,14 +218,14 @@ Please open an issue first for major changes to discuss what you'd like to chang
 | Unknown project type | Default to Web App template                             |
 `.trim();
 
-const generateReadme = async (repoDetails, deployedUrl, projectDescription, imageUrl) => {
+const generateReadme = async (repoDetails, deployedUrl, projectDescription) => {
     const userMessage = [
         "Repository Details:",
         JSON.stringify(repoDetails, null, 2),
         "",
         deployedUrl ? "Deployed URL: " + deployedUrl : "",
         projectDescription ? 'Project Description: "' + projectDescription + '"' : "",
-        imageUrl ? 'Image URL: "' + imageUrl + '"' : "",
+   
         "",
         "IMPORTANT:",
         "- Only use the provided data",

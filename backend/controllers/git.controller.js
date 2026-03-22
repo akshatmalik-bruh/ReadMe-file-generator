@@ -8,15 +8,14 @@ const schema = z.object({
     deployedUrl: z.string().url().optional(),
     projectDescription: z.string().min(10, {
         message: "Project description must be at least 10 characters."
-    }),
-    imageUrl: z.string().url().optional()
+    })
 });
 
 const gitController = async (req, res) => {
     try {
-        const { githubUrl, deployedUrl, projectDescription, imageUrl } = req.body;
+        const { githubUrl, deployedUrl, projectDescription } = req.body;
 
-        const validation = schema.safeParse({ githubUrl, deployedUrl, projectDescription, imageUrl });
+        const validation = schema.safeParse({ githubUrl, deployedUrl, projectDescription });
         if (!validation.success) {
             const firstError = validation.error.errors?.[0]?.message || "Invalid input data provided.";
             return res.status(400).json({
@@ -26,7 +25,7 @@ const gitController = async (req, res) => {
         }
 
         const userId = req.user.id;
-        const generatedReadme = await details(githubUrl, deployedUrl, projectDescription, imageUrl, userId);
+        const generatedReadme = await details(githubUrl, deployedUrl, projectDescription, userId);
 
         return res.status(200).json({
             success: true,

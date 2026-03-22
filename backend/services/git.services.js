@@ -3,7 +3,7 @@ const { generateReadme } = require("../aiservice/ai");
 const { Readme } = require("../db/Schema");
 const { setData, getData } = require("../redis/redis.services");
 
-const details = async (githubUrl, deployedUrl, projectDescription, imageUrl, userId) => {
+const details = async (githubUrl, deployedUrl, projectDescription, userId) => {
     try {
         let readme = await getData(githubUrl);
 
@@ -24,7 +24,6 @@ const details = async (githubUrl, deployedUrl, projectDescription, imageUrl, use
                     githubUrl,
                     deployedUrl,
                     projectDescription,
-                    imageUrl,
                     readme
                 });
             }
@@ -32,14 +31,13 @@ const details = async (githubUrl, deployedUrl, projectDescription, imageUrl, use
         }
 
         const repoDetails = await getRepoDetails(githubUrl);
-        readme = await generateReadme(repoDetails, deployedUrl, projectDescription, imageUrl);
+        readme = await generateReadme(repoDetails, deployedUrl, projectDescription);
         await setData(githubUrl, readme);
         await Readme.create({
             userId,
             githubUrl,
             deployedUrl,
             projectDescription,
-            imageUrl,
             readme
         });
 

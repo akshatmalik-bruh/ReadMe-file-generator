@@ -17,9 +17,7 @@ const authMiddleware = async (req, res, next) => {
         const decoded = jwt.verify(token, JWT_SECRET);
         req.user = decoded;
         next();
-
     } catch (error) {
-        // Differentiate between JWT error types
         if (error.name === "TokenExpiredError") {
             return res.status(401).json({
                 success: false,
@@ -41,7 +39,6 @@ const authMiddleware = async (req, res, next) => {
             });
         }
 
-        // Unexpected error
         return res.status(500).json({
             success: false,
             message: "An error occurred while authenticating."

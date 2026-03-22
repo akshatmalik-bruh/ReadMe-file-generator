@@ -41,11 +41,9 @@ export default function ReadmesPage() {
     }, [token]);
 
     const handleOpen = (readme: Readme) => {
-        // Navigate to the result/editor page with this readme's content
         navigate("/result", { state: { readme: readme.readme } });
     };
 
-    // Extract repo name from GitHub URL
     const getRepoName = (url: string) => {
         try {
             const parts = url.replace(/\/$/, "").split("/");
@@ -80,7 +78,6 @@ export default function ReadmesPage() {
 
     return (
         <section className="min-h-[85vh] py-12 px-4 max-w-5xl mx-auto">
-            {/* Header */}
             <div className="mb-10">
                 <div className="flex items-center gap-2 text-indigo-400 text-sm font-medium mb-3">
                     <FileTextIcon className="size-4" />
@@ -118,7 +115,6 @@ export default function ReadmesPage() {
                             onClick={() => handleOpen(readme)}
                             className="group text-left bg-gray-900 border border-gray-800 hover:border-indigo-500/50 rounded-2xl p-5 transition-all duration-200 hover:shadow-lg hover:shadow-indigo-500/10 hover:-translate-y-0.5 active:scale-[0.98]"
                         >
-                            {/* Repo info */}
                             <div className="flex items-start justify-between gap-3 mb-3">
                                 <div className="flex items-center gap-2 min-w-0">
                                     <div className="shrink-0 size-9 rounded-lg bg-gray-800 border border-gray-700 flex items-center justify-center">
@@ -138,12 +134,10 @@ export default function ReadmesPage() {
                                 </div>
                             </div>
 
-                            {/* Description */}
                             <p className="text-gray-400 text-xs line-clamp-2 leading-relaxed mb-4">
                                 {readme.projectDescription}
                             </p>
 
-                            {/* Footer */}
                             <div className="flex items-center justify-between">
                                 <a
                                     href={readme.githubUrl}
@@ -165,7 +159,6 @@ export default function ReadmesPage() {
                 </div>
             )}
 
-            {/* Generate more CTA */}
             {readmes.length > 0 && (
                 <div className="mt-10 flex justify-center">
                     <button

@@ -69,7 +69,6 @@ export default function HeroHeading() {
                 </a>
             </div>
 
-            {/* Decorative gradient blob */}
             <div className="relative mt-6 w-full max-w-3xl h-16 pointer-events-none">
                 <div className="absolute inset-0 bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 dark:from-indigo-900/30 dark:via-purple-900/30 dark:to-pink-900/30 blur-3xl opacity-40 rounded-full" />
             </div>
